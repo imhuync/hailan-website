@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next"; import { categories, products } from "@/lib/catalog";
+export default function sitemap():MetadataRoute.Sitemap{const base="https://hailan.vn";return ["","/san-pham","/gioi-thieu","/lien-he"].map((path)=>({url:`${base}${path}`,changeFrequency:"weekly" as const,priority:path===""?1:.8})).concat(categories.map((c)=>({url:`${base}/danh-muc/${c.slug}`,changeFrequency:"weekly" as const,priority:.7})),products.map((p)=>({url:`${base}/san-pham/${p.slug}`,changeFrequency:"weekly" as const,priority:.6}))) }
