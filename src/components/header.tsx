@@ -1,116 +1,402 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useCatalog } from "./catalog-provider";
-import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
-import { normalizeVietnamese } from "@/lib/catalog";
-import { ThemeToggle } from "./theme-toggle";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { HouseLine, List, MagnifyingGlass, PhoneCall, ShoppingBagOpen, SquaresFour, X } from "@phosphor-icons/react";
+import { categories } from "@/lib/catalog";
 
-const links = [
-  { label: "Khám phá", href: "/", activePath: "/" },
-  { label: "Sản phẩm", href: "/san-pham", activePath: "/san-pham" },
-  { label: "Ưu đãi", href: "/#uu-dai" },
-  { label: "Tư vấn chọn máy", href: "/lien-he", activePath: "/lien-he" },
-  { label: "Dịch vụ lắp đặt", href: "/chinh-sach/giao-hang", activePath: "/chinh-sach/giao-hang" },
-  { label: "Về Hải Lan", href: "/gioi-thieu", activePath: "/gioi-thieu" },
+import { SITE_CONTACT } from "@/lib/contact-config";
+import type { SiteSettings } from "@/lib/content-types";
+import { CategoryMegaMenu } from "./category-mega-menu";
+
+const navLinks = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Sản Phẩm", href: "/san-pham" },
+  { label: "Chọn Combo", href: "/chon-combo" },
+  { label: "Tin tức", href: "/tin-tuc" },
+  { label: "Về Hải Lan", href: "/ve-hai-lan" },
 ];
 
-export function Header() {
-  const { products } = useCatalog();
+export function Header({ contact = SITE_CONTACT }: { contact?: SiteSettings }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [currentHash, setCurrentHash] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
-  const navigationRef = useRef<HTMLElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const lastSearchTriggerRef = useRef<HTMLButtonElement>(null);
+  const searchDialogRef = useRef<HTMLDivElement>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
+  const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        setCategoryMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  const handleMouseEnterMenu = () => {
+    if (megaMenuTimeoutRef.current) {
+      clearTimeout(megaMenuTimeoutRef.current);
+      megaMenuTimeoutRef.current = null;
+    }
+    setCategoryMenuOpen(true);
+  };
+
+  const handleMouseLeaveMenu = () => {
+    megaMenuTimeoutRef.current = setTimeout(() => {
+      setCategoryMenuOpen(false);
+    }, 150);
+  };
+
+  useEffect(() => {
+    if (!mobileMenuOpen || !mobileMenuRef.current) return;
+
+    const menu = mobileMenuRef.current;
+    const menuButton = menuButtonRef.current;
+    const focusable = Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    focusable[0]?.focus();
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    menu.addEventListener("keydown", trapFocus);
+    return () => {
+      menu.removeEventListener("keydown", trapFocus);
+      menuButton?.focus();
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen && !searchOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [mobileMenuOpen, searchOpen]);
 
   useEffect(() => {
     if (!searchOpen) return;
-    searchRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setSearchOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [searchOpen]);
+    const dialog = searchDialogRef.current;
+    const searchButton = lastSearchTriggerRef.current;
+    mobileSearchInputRef.current?.focus();
+    if (!dialog) return () => searchButton?.focus();
 
-  useEffect(() => {
-    const syncHash = () => setCurrentHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [pathname]);
-
-  const isLinkActive = (href: string, activePath?: string) => {
-    if (href.includes("#")) return pathname === "/" && currentHash === new URL(href, "https://hailan.local").hash;
-    if (activePath === "/") return pathname === "/" && !currentHash;
-    return activePath ? pathname.startsWith(activePath) : false;
-  };
-
-  useLayoutEffect(() => {
-    const navigation = navigationRef.current;
-    const indicator = indicatorRef.current;
-    if (!navigation || !indicator) return;
-
-    const syncIndicator = () => {
-      const activeLink = navigation.querySelector<HTMLElement>("a.is-active");
-      if (!activeLink) {
-        indicator.style.opacity = "0";
-        return;
+    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
-
-      const inset = 12;
-      indicator.style.opacity = "1";
-      indicator.style.transform = `translate3d(${activeLink.offsetLeft + inset}px, 0, 0) scaleX(${Math.max(activeLink.offsetWidth - inset * 2, 1)})`;
     };
 
-    syncIndicator();
-    const resizeObserver = new ResizeObserver(syncIndicator);
-    resizeObserver.observe(navigation);
-    return () => resizeObserver.disconnect();
-  }, [pathname, currentHash]);
+    dialog.addEventListener("keydown", trapFocus);
+    return () => {
+      dialog.removeEventListener("keydown", trapFocus);
+      searchButton?.focus();
+    };
+  }, [searchOpen]);
 
-  const result = query.trim() ? products.filter((item) => normalizeVietnamese(`${item.name} ${item.sku} ${item.categoryLabel}`).includes(normalizeVietnamese(query))).slice(0, 5) : [];
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/ve-hai-lan") return pathname === "/ve-hai-lan" || pathname === "/gioi-thieu";
+    if (href === "/chon-combo") return pathname === "/chon-combo" || pathname.startsWith("/combo");
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+  const isProductDetail = pathname.startsWith("/san-pham/");
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) return;
+    router.push(`/san-pham?q=${encodeURIComponent(query)}`);
+    setSearchOpen(false);
+  };
+
+  const openMobileSearch = (trigger: HTMLButtonElement) => {
+    lastSearchTriggerRef.current = trigger;
+    setMobileMenuOpen(false);
+    setSearchOpen((open) => !open);
+  };
+
+  const toggleMobileMenu = () => {
+    setSearchOpen(false);
+    setMobileMenuOpen((open) => !open);
+  };
+
+  const searchForm = (compact = false) => (
+    <form onSubmit={submitSearch} className={compact ? "flex gap-2" : "flex min-w-0 flex-1 items-center"}>
+      <label className="sr-only" htmlFor={compact ? "mobile-header-search" : "header-search"}>Tìm sản phẩm</label>
+      <div className={compact ? "relative min-w-0 flex-1" : "relative min-w-0 flex-1"}>
+        <MagnifyingGlass size={18} weight="bold" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]" />
+        <input
+          id={compact ? "mobile-header-search" : "header-search"}
+          type="search"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Bạn cần tìm gì hôm nay?"
+          className="h-11 w-full rounded-l-[var(--radius-sm)] border-0 bg-white py-2 pl-10 pr-3 text-[16px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-muted)] lg:text-[14px]"
+          ref={compact ? mobileSearchInputRef : undefined}
+        />
+      </div>
+      <button type="submit" className="inline-flex h-11 shrink-0 items-center justify-center rounded-r-[var(--radius-sm)] bg-[var(--promo)] px-4 text-[13px] font-extrabold text-[var(--promo-ink)] transition-colors hover:bg-[var(--promo-hover)]">
+        Tìm
+      </button>
+    </form>
+  );
 
   return (
     <>
-      <header className="site-header">
-        <div className="top-promo"><span>Miễn phí tư vấn chọn thiết bị</span><span>Hàng chính hãng, đối chiếu trước khi giao</span><Link href="/chinh-sach/giao-hang">Chính sách giao hàng</Link></div>
-        <div className="header-inner">
-          <Link className="brand header-brand" href="/" aria-label="Hải Lan, trang chủ"><span className="brand-symbol"><Image src="/hailan-logo.png" alt="" width={56} height={37} priority /></span><span className="brand-name">HẢI LAN</span></Link>
-          <nav ref={navigationRef} className="desktop-nav" aria-label="Điều hướng chính">
-            {links.map(({ label, href, activePath }) => {
-              const isActive = isLinkActive(href, activePath);
-              return <Link className={isActive ? "is-active" : undefined} key={label} href={href} aria-current={isActive ? "page" : undefined}>{label}</Link>;
-            })}
-            <span ref={indicatorRef} className="nav-indicator" aria-hidden="true" />
-          </nav>
-          <button className="header-search" onClick={() => setSearchOpen(true)}><SearchIcon/><span>Tìm sản phẩm, mã SKU...</span></button>
-          <a className="header-hotline" href="tel:02873000000"><small>Tư vấn mua hàng</small><strong>028 7300 0000</strong></a>
-          <div className="header-actions">
-            <ThemeToggle />
-            <Link className="button button-small desktop-cta" href="/lien-he">Nhận báo giá</Link>
-            <button className="icon-button menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Đóng menu" : "Mở menu"}>{menuOpen ? <CloseIcon /> : <MenuIcon />}</button>
+      <header className="sticky top-0 z-40 bg-[var(--brand)] text-white shadow-[0_2px_8px_rgba(0,48,104,0.18)]">
+        <div className="hidden border-b border-white/20 bg-black/10 lg:block">
+          <div className="shell flex h-7 items-center justify-between text-[11px] font-medium text-white/90">
+            <span>Tổng Kho Điện Máy Hải Lan Nghệ An — Phân phối chính hãng</span>
+            <div className="flex items-center gap-5">
+               <a href={contact.zaloUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#ffe166]">Zalo tư vấn</a>
+               <a href={contact.facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#ffe166]">Facebook</a>
+               <a href={contact.tiktokUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#ffe166]">TikTok</a>
+              <Link href="/chinh-sach/giao-hang" className="hover:text-[#ffe166]">Giao hàng & lắp đặt</Link>
+              <Link href="/chinh-sach/bao-hanh" className="hover:text-[#ffe166]">Bảo hành</Link>
+            </div>
           </div>
         </div>
-        {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Điều hướng di động">{links.map(({ label, href, activePath }) => {
-          const isActive = isLinkActive(href, activePath);
-          return <Link className={isActive ? "is-active" : undefined} key={label} href={href} aria-current={isActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>{label}</Link>;
-        })}<Link className="button button-dark" href="/lien-he">Gửi yêu cầu</Link></nav>}
+
+        <div className="shell flex h-14 items-center gap-3 lg:h-16 lg:gap-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Hải Lan - Trang chủ">
+            <div className="relative flex h-9 w-auto items-center justify-center lg:h-10">
+              <Image
+                src={contact.logoUrl}
+                alt="Logo Tổng Kho Điện Máy Hải Lan"
+                width={56}
+                height={29}
+                className="h-8 w-auto object-contain drop-shadow-sm lg:h-9"
+                priority
+              />
+            </div>
+            <span className="flex flex-col leading-none">
+              <strong
+                className="text-[18px] font-black tracking-tight text-[#d81822] lg:text-[20px]"
+                style={{ WebkitTextStroke: "0.45px #ffe166", textShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
+              >
+                HẢI LAN
+              </strong>
+              <span className="mt-1 hidden text-[10px] font-bold text-[#ffe166] lg:block">ĐIỆN MÁY CHÍNH HÃNG</span>
+            </span>
+          </Link>
+
+          <div className="hidden min-w-0 flex-1 lg:block">{searchForm()}</div>
+
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <PhoneCall size={21} weight="fill" className="text-[var(--promo)]" />
+            <span className="flex flex-col leading-tight">
+              <span className="text-[11px] text-white/80">Tư vấn mua hàng</span>
+              <a href={contact.hotlineTel} className="text-[15px] font-extrabold hover:text-[#ffe166]">{contact.hotline}</a>
+            </span>
+          </div>
+
+          <div className="ml-auto flex items-center gap-2 lg:hidden">
+            <button type="button" onClick={(event) => openMobileSearch(event.currentTarget)} className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] bg-white/10 text-white" aria-label={searchOpen ? "Đóng tìm kiếm" : "Mở tìm kiếm"} aria-controls="mobile-search-panel" aria-expanded={searchOpen}>
+              <MagnifyingGlass size={22} weight="bold" />
+            </button>
+            <button type="button" onClick={toggleMobileMenu} ref={menuButtonRef} className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] bg-white/10 text-white" aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"} aria-controls="mobile-navigation" aria-expanded={mobileMenuOpen}>
+              {mobileMenuOpen ? <X size={23} weight="bold" /> : <List size={24} weight="bold" />}
+            </button>
+          </div>
+        </div>
+
+        {searchOpen && (
+          <>
+            <div
+              className="fixed inset-0 top-14 z-40 bg-[#082c59]/45 lg:hidden"
+              aria-hidden="true"
+              onMouseDown={() => setSearchOpen(false)}
+            />
+            <div
+              id="mobile-search-panel"
+              ref={searchDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Tìm kiếm sản phẩm"
+              className="fixed inset-x-0 top-14 z-50 border-t border-white/15 bg-[var(--brand)] px-3 py-3 shadow-[0_12px_28px_rgba(0,38,83,0.22)] lg:hidden"
+            >
+              <div className="shell flex items-center gap-2">
+                <div className="min-w-0 flex-1">{searchForm(true)}</div>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(false)}
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-white/25 text-white"
+                  aria-label="Đóng tìm kiếm"
+                >
+                  <X size={20} weight="bold" />
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        <div
+          className="relative hidden border-b border-[var(--line)] bg-white text-[var(--ink)] shadow-xs lg:block"
+          onMouseLeave={handleMouseLeaveMenu}
+        >
+          <div className="shell relative flex h-12 items-center justify-between">
+            {/* Left: Danh mục Dropdown Trigger */}
+              <div
+                className="relative flex h-full items-center"
+                onMouseEnter={handleMouseEnterMenu}
+                onFocus={handleMouseEnterMenu}
+              >
+              <button
+                type="button"
+                className={`inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-sm)] px-3 text-[13px] font-bold transition-all ${
+                  categoryMenuOpen
+                    ? "bg-[var(--brand)] text-white shadow-xs"
+                    : "bg-[var(--surface-muted)] text-[var(--ink)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
+                }`}
+                onClick={() => setCategoryMenuOpen((open) => !open)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setCategoryMenuOpen(true);
+                  }
+                  if (event.key === "Escape") setCategoryMenuOpen(false);
+                }}
+                aria-expanded={categoryMenuOpen}
+                aria-haspopup="menu"
+                aria-controls="category-mega-menu"
+              >
+                <List size={18} weight="bold" />
+                <span>Danh mục</span>
+              </button>
+            </div>
+
+            {/* Center: 5 Nav items Strictly Centered */}
+            <nav
+              className="absolute left-1/2 top-0 -translate-x-1/2 flex h-full items-center gap-7 xl:gap-9"
+              aria-label="Điều hướng chính"
+            >
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex h-full items-center text-[15px] transition-colors ${
+                      active
+                        ? "font-bold text-[var(--brand)]"
+                        : "font-medium text-[#19324d] hover:text-[var(--brand)]"
+                    }`}
+                  >
+                    {link.label}
+                    {active && (
+                      <span className="absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-[var(--brand)]" />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right: Liên hệ */}
+            <div className="flex items-center gap-2">
+              <Link
+                href="/lien-he"
+                className="inline-flex h-10 items-center rounded-[var(--radius-sm)] bg-[var(--brand-soft)] px-3 text-[13px] font-bold text-[var(--brand)] transition-colors hover:bg-[var(--brand)] hover:text-white"
+              >
+                Liên hệ
+              </Link>
+            </div>
+          </div>
+
+          {/* Mega Menu Dropdown */}
+          {categoryMenuOpen && (
+            <div
+              onMouseEnter={handleMouseEnterMenu}
+              onMouseLeave={handleMouseLeaveMenu}
+            >
+              <CategoryMegaMenu onClose={() => setCategoryMenuOpen(false)} />
+            </div>
+          )}
+        </div>
       </header>
 
-      {searchOpen && <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Tìm kiếm sản phẩm" onMouseDown={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}>
-        <div className="search-panel">
-          <div className="search-field"><SearchIcon /><input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tên sản phẩm, mã SKU…" aria-label="Từ khóa tìm kiếm"/><button className="icon-button" onClick={() => setSearchOpen(false)} aria-label="Đóng"><CloseIcon /></button></div>
-          {!query && <p className="search-hint">Nhập tên, mã sản phẩm hoặc nhóm thiết bị.</p>}
-          {query && result.length === 0 && <div className="empty-mini"><strong>Không tìm thấy “{query}”</strong><span>Thử mã SKU ngắn hơn hoặc duyệt toàn bộ catalog.</span></div>}
-          {result.map((product) => <Link className="search-result" key={product.id} href={`/san-pham/${product.slug}`} onClick={() => setSearchOpen(false)}><span><small>{product.sku}</small>{product.name}</span><span>{product.priceLabel}</span></Link>)}
-          {query && <Link className="search-all" href={`/san-pham?q=${encodeURIComponent(query)}`} onClick={() => setSearchOpen(false)}>Xem tất cả kết quả</Link>}
+      {mobileMenuOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-14 z-50 bg-[#072c5b]/45 lg:hidden" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileMenuOpen(false); }}>
+          <div id="mobile-navigation" ref={mobileMenuRef} role="dialog" aria-modal="true" aria-labelledby="mobile-navigation-title" className="max-h-[calc(100dvh-56px)] overscroll-contain overflow-y-auto bg-white px-4 py-4 shadow-[0_12px_28px_rgba(0,38,83,0.22)]">
+            <nav className="shell">
+              <div className="mb-3 flex items-center justify-between border-b border-[var(--line)] pb-3">
+                <span id="mobile-navigation-title" className="text-[14px] font-extrabold text-[var(--ink)]">Menu Hải Lan</span>
+               <button type="button" onClick={() => setMobileMenuOpen(false)} className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--line)] text-[var(--ink)]" aria-label="Đóng menu"><X size={20} weight="bold" /></button>
+              </div>
+
+              {/* Social Channels on mobile */}
+              <div className="grid grid-cols-3 gap-2 border-b border-[var(--line)] pb-3">
+                 <a href={contact.zaloUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[#0068ff]/10 py-2 text-[12px] font-bold text-[#0068ff]">
+                  Zalo
+                </a>
+                 <a href={contact.facebookUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[#1877f2]/10 py-2 text-[12px] font-bold text-[#1877f2]">
+                  Facebook
+                </a>
+                 <a href={contact.tiktokUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-black/10 py-2 text-[12px] font-bold text-black">
+                  TikTok
+                </a>
+              </div>
+
+              <div className="border-b border-[var(--line)] pb-3">
+                <span className="text-[12px] font-bold text-[var(--ink-muted)]">ĐIỀU HƯỚNG</span>
+                {navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className={`flex min-h-11 items-center border-b border-[var(--line)] text-[16px] font-bold ${isActive(link.href) ? "text-[var(--brand)]" : "text-[var(--ink)]"}`}>{link.label}</Link>)}
+                <Link href="/lien-he" onClick={() => setMobileMenuOpen(false)} className={`flex min-h-11 items-center border-b border-[var(--line)] text-[16px] font-bold ${isActive("/lien-he") ? "text-[var(--brand)]" : "text-[var(--ink)]"}`}>Liên hệ</Link>
+              </div>
+
+              <div className="pt-4">
+                <span className="text-[12px] font-bold text-[var(--ink-muted)]">DANH MỤC SẢN PHẨM</span>
+                <div className="mt-2 grid grid-cols-2 gap-2">{categories.map((category) => <Link key={category.slug} href={`/san-pham?cat=${category.slug}`} onClick={() => setMobileMenuOpen(false)} className="rounded-[var(--radius-sm)] bg-[var(--surface-muted)] px-3 py-3 text-[13px] font-bold text-[var(--ink)]">{category.shortName}</Link>)}</div>
+              </div>
+
+               <a href={contact.hotlineTel} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--brand)] text-[15px] font-extrabold text-white">
+                <PhoneCall size={19} weight="fill" />
+                 Gọi {contact.hotline}
+              </a>
+            </nav>
+          </div>
         </div>
-      </div>}
+      )}
+
+      {!mobileMenuOpen && !isProductDetail && (
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-white pb-[calc(env(safe-area-inset-bottom)+6px)] pt-1 lg:hidden" aria-label="Điều hướng nhanh">
+          <div className="grid grid-cols-5">
+            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${pathname === "/" ? "text-[var(--brand)]" : "text-[var(--ink-muted)]"}`}><HouseLine size={22} weight={pathname === "/" ? "fill" : "bold"} />Trang chủ</Link>
+            <Link href="/danh-muc" aria-current={pathname.startsWith("/danh-muc") ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${pathname.startsWith("/danh-muc") ? "text-[var(--brand)]" : "text-[var(--ink-muted)]"}`}><SquaresFour size={22} weight={pathname.startsWith("/danh-muc") ? "fill" : "bold"} />Danh mục</Link>
+            <button type="button" onClick={(event) => openMobileSearch(event.currentTarget)} aria-expanded={searchOpen} aria-controls="mobile-search-panel" className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${searchOpen ? "text-[var(--brand)]" : "text-[var(--ink-muted)]"}`}><MagnifyingGlass size={22} weight={searchOpen ? "fill" : "bold"} />Tìm kiếm</button>
+            <Link href="/chon-combo" aria-current={pathname.startsWith("/chon-combo") ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${pathname.startsWith("/chon-combo") ? "text-[var(--brand)]" : "text-[var(--ink-muted)]"}`}><ShoppingBagOpen size={22} weight={pathname.startsWith("/chon-combo") ? "fill" : "bold"} />Combo</Link>
+             <a href={contact.hotlineTel} className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[var(--ink-muted)]"><PhoneCall size={22} weight="fill" />Gọi</a>
+          </div>
+        </nav>
+      )}
     </>
   );
 }
