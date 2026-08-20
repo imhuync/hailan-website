@@ -20,12 +20,44 @@ export function RetailProductCard({ product }: { product: Product }) {
       </Link>
 
       <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-        <div className="flex items-center justify-between gap-2 text-[10px] font-bold"><span className="truncate text-[var(--brand)]">{product.brand}</span><span className="truncate text-[var(--ink-muted)]">{product.sku}</span></div>
-        <Link href={`/san-pham/${product.slug}`}><h3 className="mt-1.5 line-clamp-2 min-h-10 text-[13px] font-bold leading-5 text-[var(--ink)] transition-colors group-hover:text-[var(--brand)] sm:text-[14px]">{product.name}</h3></Link>
-        {product.specsHighlights && <p className="mt-1.5 line-clamp-1 text-[11px] leading-5 text-[var(--ink-muted)]">{product.specsHighlights.slice(0, 2).join(" · ")}</p>}
+        <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
+          <span className="truncate text-[var(--brand)]">{product.brand}</span>
+          <span className="truncate text-[var(--ink-muted)]">{product.sku}</span>
+        </div>
+        <Link href={`/san-pham/${product.slug}`}>
+          <h3 className="mt-1.5 line-clamp-2 min-h-10 text-[13px] font-bold leading-5 text-[var(--ink)] transition-colors group-hover:text-[var(--brand)] sm:text-[14px]">
+            {product.name}
+          </h3>
+        </Link>
+        {product.specsHighlights && (
+          <p className="mt-1.5 line-clamp-1 text-[11px] leading-5 text-[var(--ink-muted)]">
+            {product.specsHighlights.slice(0, 2).join(" · ")}
+          </p>
+        )}
         <div className="mt-3 border-t border-[var(--line)] pt-2.5">
-          <div className="flex flex-wrap items-end gap-x-2 gap-y-1"><strong className="line-clamp-2 min-h-9 text-[13px] font-extrabold leading-[18px] text-[var(--price)] sm:text-[14px]">{product.priceLabel}</strong>{product.originalPriceLabel && <span className="text-[11px] text-[var(--ink-muted)] line-through">{product.originalPriceLabel}</span>}</div>
-          <div className="mt-2 flex items-center justify-between gap-2"><span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-muted)]"><span className={`size-1.5 rounded-full ${availabilityColor(product.availability)}`} aria-hidden="true" />{product.availability}</span><Link href={`/san-pham/${product.slug}`} className="inline-flex min-h-11 items-center gap-1 px-1 text-[12px] font-extrabold text-[var(--brand)] hover:text-[var(--brand-hover)]">Chi tiết <ArrowRight size={14} weight="bold" /></Link></div>
+          <div className="flex flex-wrap items-end gap-x-2 gap-y-1">
+            <strong className="line-clamp-2 min-h-9 text-[13px] font-extrabold leading-[18px] text-[var(--price)] sm:text-[14px]">
+              {product.priceLabel}
+            </strong>
+            {product.originalPriceLabel && (
+              <span className="text-[11px] text-[var(--ink-muted)] line-through">
+                {product.originalPriceLabel}
+              </span>
+            )}
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <span className="inline-flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-[var(--ink-muted)]">
+              <span className={`size-1.5 shrink-0 rounded-full ${availabilityColor(product.availability)}`} aria-hidden="true" />
+              <span className="truncate">{product.availability}</span>
+            </span>
+            <Link
+              href={`/san-pham/${product.slug}`}
+              className="shrink-0 inline-flex min-h-11 items-center gap-1 px-1 text-[12px] font-extrabold text-[var(--brand)] hover:text-[var(--brand-hover)] whitespace-nowrap"
+            >
+              <span>Chi tiết</span>
+              <ArrowRight size={14} weight="bold" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

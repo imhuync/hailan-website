@@ -1,0 +1,579 @@
+[
+  {
+    "id": "tv-samsung-qn900c",
+    "slug": "samsung-neo-qled-8k-smart-tv-qn900c",
+    "sku": "QA85QN900CKXXV",
+    "name": "Samsung Neo QLED 8K Smart TV QN900C",
+    "brand": "SAMSUNG",
+    "shortDescription": "Đỉnh cao công nghệ 8K với bộ xử lý Neural Quantum 8K AI, thiết kế Infinity Screen tràn viền vô cực và âm thanh Dolby Atmos 90W chân thực.",
+    "category": "tivi",
+    "categoryLabel": "Tivi",
+    "price": 119900000,
+    "priceLabel": "Liên hệ báo giá",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Còn hàng tại Hà Nội & TP.HCM",
+    "isBestSeller": true,
+    "featuredRank": 1,
+    "image": "/images/feat_samsung_tv.jpg",
+    "gallery": [
+      "/images/feat_samsung_tv.jpg"
+    ],
+    "specsHighlights": [
+      "85 inch",
+      "Real 8K AI",
+      "Quantum Matrix Pro",
+      "Dolby Atmos 90W"
+    ],
+    "attributes": {
+      "Kích cỡ màn hình": "85 inch",
+      "Độ phân giải": "8K (7680 x 4320 px)",
+      "Bộ xử lý hình ảnh": "Neural Quantum 8K AI Gen2",
+      "Công nghệ màn hình": "Quantum Matrix Pro Mini LED",
+      "Tần số quét": "144 Hz (Motion Xcelerator Turbo+)",
+      "Hệ thống âm thanh": "6.2.4CH 90W Dolby Atmos / OTS Pro",
+      "Hệ điều hành": "Tizen™ Smart TV",
+      "Cổng kết nối": "4 x HDMI 2.1, 3 x USB, eARC, Optical, LAN, Wi-Fi 6E",
+      "Xuất xứ": "Chính hãng Samsung Việt Nam",
+      "Bảo hành": "24 tháng chính hãng tại nhà"
+    },
+    "tier": "premium",
+    "imagePosition": "center"
+  },
+  {
+    "id": "tv-lg-g3-oled",
+    "slug": "lg-oled-evo-g3-65-inch-gallery-design",
+    "sku": "OLED65G3PSA",
+    "name": "LG OLED Evo G3 65 inch Gallery Design",
+    "brand": "LG",
+    "shortDescription": "Công nghệ Brightness Booster Max siêu sáng, bộ xử lý α9 Gen6 4K AI và thiết kế Gallery ôm sát tường như tác phẩm nghệ thuật.",
+    "category": "tivi",
+    "categoryLabel": "Tivi",
+    "price": 54900000,
+    "priceLabel": "Liên hệ báo giá",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng tại Showroom",
+    "isBestSeller": true,
+    "featuredRank": 2,
+    "image": "/images/feat_lg_oled.jpg",
+    "gallery": [
+      "/images/feat_lg_oled.jpg"
+    ],
+    "specsHighlights": [
+      "65 inch",
+      "OLED Evo 4K",
+      "α9 Gen6 AI",
+      "120Hz Gallery"
+    ],
+    "attributes": {
+      "Kích cỡ màn hình": "65 inch",
+      "Độ phân giải": "4K Ultra HD (3840 x 2160)",
+      "Tấm nền": "OLED Evo siêu sáng (MLA Technology)",
+      "Bộ xử lý": "α9 AI Processor 4K Gen6",
+      "Tần số quét": "120 Hz, G-Sync, FreeSync",
+      "Hệ điều hành": "webOS 23",
+      "Âm thanh": "4.2 kênh 60W Dolby Atmos",
+      "Bảo hành": "24 tháng tại nhà + 5 năm tấm nền"
+    },
+    "tier": "premium"
+  },
+  {
+    "id": "fridge-panasonic-cw530",
+    "slug": "panasonic-prime-edition-nr-cw530xmmv",
+    "sku": "NR-CW530XMMV",
+    "name": "Panasonic Prime+ Edition NR-CW530XMMV",
+    "brand": "PANASONIC",
+    "shortDescription": "Tủ lạnh 3 cánh mặt gương đen sang trọng, ngăn đông mềm Prime Fresh -3°C chuẩn Nhật và công nghệ kháng khuẩn khử mùi Nanoe™ X.",
+    "category": "tu-lanh",
+    "categoryLabel": "Tủ lạnh",
+    "price": 36900000,
+    "priceLabel": "Liên hệ báo giá",
+    "availability": "Sắp về",
+    "stockLocation": "Hàng sắp về kho",
+    "isBestSeller": true,
+    "featuredRank": 3,
+    "image": "/images/feat_panasonic_fridge.jpg",
+    "gallery": [
+      "/images/feat_panasonic_fridge.jpg"
+    ],
+    "specsHighlights": [
+      "540L",
+      "Prime Freeze",
+      "Nanoe™ X",
+      "Inverter Econavi"
+    ],
+    "attributes": {
+      "Dung tích tổng": "540 Lít",
+      "Kiểu tủ": "Multi Door 3 cánh mặt gương",
+      "Công nghệ bảo quản": "Đông mềm Prime Fresh+ (-3°C) & Prime Freeze cấp đông nhanh",
+      "Kháng khuẩn / Khử mùi": "Nanoe™ X ức chế 99.99% vi khuẩn",
+      "Tiết kiệm điện": "Inverter + Cảm biến Econavi 7 điểm",
+      "Làm đá tự động": "Có (kháng khuẩn Auto Ice)",
+      "Bảo hành": "24 tháng chính hãng, máy nén 12 năm"
+    },
+    "tier": "premium"
+  },
+  {
+    "id": "hob-bosch-pxe675dc1e",
+    "slug": "bosch-series-8-induction-cooktop-pxe675dc1e",
+    "sku": "PXE675DC1E",
+    "name": "Bosch Series 8 Induction Cooktop PXE675DC1E",
+    "brand": "BOSCH",
+    "shortDescription": "Bếp từ đa điểm FlexInduction 4 vùng nấu, cảm biến chiên xào PerfectFry chống cháy khét, điều khiển DirectSelect Premium sắc sảo.",
+    "category": "gia-dung",
+    "categoryLabel": "Thiết bị nhà bếp",
+    "price": 24900000,
+    "priceLabel": "Liên hệ báo giá",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng tại Hà Nội & TP.HCM",
+    "isBestSeller": true,
+    "featuredRank": 4,
+    "image": "/images/feat_bosch_hob.jpg",
+    "gallery": [
+      "/images/feat_bosch_hob.jpg"
+    ],
+    "specsHighlights": [
+      "4 Zones",
+      "FlexInduction",
+      "PerfectFry 5 cấp",
+      "DirectSelect"
+    ],
+    "attributes": {
+      "Số vùng nấu": "4 vùng (kết hợp FlexZone 2 vùng linh hoạt)",
+      "Tổng công suất": "7400 W (PowerBoost siêu tốc)",
+      "Mặt kính": "Schott Ceran cao cấp vát cạnh viền kim loại",
+      "Bảng điều khiển": "DirectSelect Premium 17 cấp độ nhiệt",
+      "Tính năng an toàn": "Khóa trẻ em, cảnh báo nhiệt dư 2 cấp độ, tự ngắt khi tràn",
+      "Xuất xứ": "Made in Spain (Tây Ban Nha)",
+      "Bảo hành": "36 tháng chính hãng tại nhà"
+    },
+    "tier": "cao-cap"
+  },
+  {
+    "id": "fridge-samsung-rt38",
+    "slug": "tu-lanh-samsung-inverter-380l-rt38k5982sl",
+    "sku": "RT38K5982SL/SV",
+    "name": "Tủ lạnh Samsung Inverter 380L RT38K5982SL",
+    "brand": "SAMSUNG",
+    "shortDescription": "Hai dàn lạnh độc lập Twin Cooling Plus giữ ẩm tối đa 70%, 5 chế độ chuyển đổi thông minh và làm đá tự động nhanh chóng.",
+    "category": "tu-lanh",
+    "categoryLabel": "Tủ lạnh",
+    "price": 13890000,
+    "priceLabel": "13.890.000 ₫",
+    "originalPrice": 16490000,
+    "originalPriceLabel": "16.490.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Còn hàng tại showroom",
+    "isBestSeller": true,
+    "featuredRank": 5,
+    "image": "/images/cat_fridge.jpg",
+    "gallery": [
+      "/images/cat_fridge.jpg"
+    ],
+    "specsHighlights": [
+      "380 Lít",
+      "Twin Cooling Plus",
+      "Làm đá tự động",
+      "Digital Inverter"
+    ],
+    "attributes": {
+      "Dung tích sử dụng": "380 Lít (Ngăn đá 87L, Ngăn mát 293L)",
+      "Công nghệ làm lạnh": "2 dàn lạnh độc lập Twin Cooling Plus",
+      "Tiện ích nổi bật": "Lấy nước ngoài, Làm đá tự động",
+      "Kháng khuẩn khử mùi": "Bộ lọc than hoạt tính Deodorizer",
+      "Công nghệ máy nén": "Digital Inverter tiết kiệm điện",
+      "Chất liệu cửa tủ": "Thép không gỉ màu bạc sang trọng",
+      "Bảo hành": "24 tháng toàn bộ máy, 20 năm máy nén"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "wm-bosch-wgg244a0sg",
+    "slug": "may-giat-bosch-series-6-9kg-wgg244a0sg",
+    "sku": "WGG244A0SG",
+    "name": "Máy giặt Bosch Series 6 9kg WGG244A0SG",
+    "brand": "BOSCH",
+    "shortDescription": "Tự động phân bổ nước giặt xả i-DOS thông minh, động cơ EcoSilence Drive vận hành êm ái bền bỉ và chương trình diệt khuẩn AllergyPlus.",
+    "category": "may-giat",
+    "categoryLabel": "Máy giặt",
+    "price": 15490000,
+    "priceLabel": "15.490.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": true,
+    "featuredRank": 6,
+    "image": "/images/cat_washer.jpg",
+    "gallery": [
+      "/images/cat_washer.jpg"
+    ],
+    "specsHighlights": [
+      "9 kg",
+      "Tự động i-DOS",
+      "EcoSilence Drive",
+      "SpeedPerfect"
+    ],
+    "attributes": {
+      "Khối lượng giặt": "9.0 kg",
+      "Tốc độ vắt tối đa": "1400 vòng/phút",
+      "Động cơ": "EcoSilence Drive không chổi than",
+      "Tiện ích": "Định lượng nước giặt xả tự động i-DOS",
+      "Chương trình": "14 chương trình giặt chuyên sâu",
+      "Bảo hành": "36 tháng chính hãng tại nhà"
+    },
+    "tier": "cao-cap"
+  },
+  {
+    "id": "ac-daikin-ftkz25",
+    "slug": "dieu-hoa-daikin-inverter-1hp-ftkz25vvmv",
+    "sku": "FTKZ25VVMV",
+    "name": "Điều hòa Daikin Inverter 1HP FTKZ25VVMV Flagship",
+    "brand": "DAIKIN",
+    "shortDescription": "Dòng Daikin cao cấp nhất với công nghệ Streamer lọc khí phóng điện Plasma, luồng gió Coanda 3D và mắt thần thông minh cảm biến 2 khu vực.",
+    "category": "may-lanh",
+    "categoryLabel": "Điều hòa",
+    "price": 14890000,
+    "priceLabel": "14.890.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng tại kho",
+    "isBestSeller": true,
+    "featuredRank": 7,
+    "image": "/images/cat_ac.jpg",
+    "gallery": [
+      "/images/cat_ac.jpg"
+    ],
+    "specsHighlights": [
+      "1 HP (9000 BTU)",
+      "Streamer Plasma",
+      "Coanda 3D",
+      "CSPF 7.24"
+    ],
+    "attributes": {
+      "Công suất làm lạnh": "1.0 HP - 8.500 BTU",
+      "Công nghệ lọc khí": "Streamer Plasma phân hủy vi khuẩn virus",
+      "Hiệu suất năng lượng": "CSPF 7.24 (5 sao cao cấp)",
+      "Luồng gió": "Coanda 3D không thổi trực tiếp vào người",
+      "Môi chất làm lạnh": "Gas R-32 thân thiện môi trường",
+      "Bảo hành": "12 tháng toàn máy, 5 năm máy nén"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "tv-sony-bravia-x80l",
+    "slug": "google-tivi-sony-4k-55-inch-kd-55x80l",
+    "sku": "KD-55X80L",
+    "name": "Google Tivi Sony 4K 55 inch KD-55X80L",
+    "brand": "SONY",
+    "shortDescription": "Hình ảnh sống động chân thực với bộ xử lý 4K HDR X1™, màu sắc Triluminos Pro và âm thanh vòm Dolby Atmos tiện lợi.",
+    "category": "tivi",
+    "categoryLabel": "Tivi",
+    "price": 13990000,
+    "priceLabel": "13.990.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_tv.jpg",
+    "specsHighlights": [
+      "55 inch",
+      "4K X1™",
+      "Triluminos Pro",
+      "Google TV"
+    ],
+    "attributes": {
+      "Kích thước": "55 inch",
+      "Độ phân giải": "4K Ultra HD",
+      "Bộ xử lý": "4K HDR Processor X1™",
+      "Hệ điều hành": "Google TV có trợ lý tiếng Việt",
+      "Bảo hành": "24 tháng chính hãng"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "tv-tcl-43-pho-thong",
+    "slug": "smart-tivi-tcl-43-inch-4k-43p635",
+    "sku": "43P635",
+    "name": "Smart Tivi TCL 43 inch 4K 43P635",
+    "brand": "TCL",
+    "shortDescription": "Tivi 4K giá cực tốt cho phòng ngủ và căn hộ nhỏ, trang bị Google TV, HDR10 và điều khiển giọng nói tiện lợi.",
+    "category": "tivi",
+    "categoryLabel": "Tivi",
+    "price": 4790000,
+    "priceLabel": "4.790.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_tv.jpg",
+    "specsHighlights": [
+      "43 inch",
+      "4K HDR10",
+      "Google TV",
+      "Micro Dimming"
+    ],
+    "attributes": {
+      "Kích thước": "43 inch",
+      "Độ phân giải": "4K Ultra HD",
+      "Hệ điều hành": "Google TV",
+      "Bảo hành": "24 tháng chính hãng"
+    },
+    "tier": "pho-thong"
+  },
+  {
+    "id": "ac-casper-9000-pho-thong",
+    "slug": "dieu-hoa-casper-inverter-1hp-tc-09is35",
+    "sku": "TC-09IS35",
+    "name": "Điều hòa Casper Inverter 1HP TC-09IS35",
+    "brand": "Casper",
+    "shortDescription": "Làm mát siêu nhanh Turbo trong 30 giây, công nghệ Inverter I-Saving tiết kiệm điện vượt trội, giá hợp lý cho phòng trọ và sinh viên.",
+    "category": "may-lanh",
+    "categoryLabel": "Điều hòa",
+    "price": 4490000,
+    "priceLabel": "4.490.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_ac.jpg",
+    "specsHighlights": [
+      "9000 BTU",
+      "Inverter I-Saving",
+      "Làm lạnh Turbo",
+      "Dàn tản nhiệt đồng mạ vàng"
+    ],
+    "attributes": {
+      "Công suất": "9000 BTU - 1 HP",
+      "Công nghệ": "Inverter",
+      "Dàn tản nhiệt": "Đồng mạ vàng chống ăn mòn",
+      "Bảo hành": "36 tháng toàn máy, 5 năm máy nén"
+    },
+    "tier": "pho-thong"
+  },
+  {
+    "id": "fridge-aqua-90l-pho-thong",
+    "slug": "tu-lanh-mini-aqua-90-lit-aqr-d99fa-bs",
+    "sku": "AQR-D99FA",
+    "name": "Tủ lạnh mini Aqua 90 Lít AQR-D99FA",
+    "brand": "AQUA",
+    "shortDescription": "Tủ lạnh mini nhỏ gọn cho phòng trọ, phòng ngủ cá nhân, làm lạnh trực tiếp nhanh và tiết kiệm điện năng.",
+    "category": "tu-lanh",
+    "categoryLabel": "Tủ lạnh",
+    "price": 2790000,
+    "priceLabel": "2.790.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_fridge.jpg",
+    "specsHighlights": [
+      "90 Lít",
+      "Làm lạnh trực tiếp",
+      "Ngăn đá có nắp",
+      "Nhỏ gọn 50cm"
+    ],
+    "attributes": {
+      "Dung tích": "90 Lít",
+      "Công suất tiêu thụ": "~ 0.62 kW/ngày",
+      "Khay kệ": "Kính chịu lực",
+      "Bảo hành": "24 tháng chính hãng"
+    },
+    "tier": "pho-thong"
+  },
+  {
+    "id": "wm-toshiba-8kg-pho-thong",
+    "slug": "may-giat-toshiba-8-2-kg-aw-k905sv",
+    "sku": "AW-K905SV",
+    "name": "Máy giặt Toshiba 8.2 kg AW-K905SV",
+    "brand": "TOSHIBA",
+    "shortDescription": "Máy giặt cửa trên lồng giặt ngôi sao pha lê, mâm giặt kháng khuẩn và tính năng tự làm sạch lồng giặt Tub Clean.",
+    "category": "may-giat",
+    "categoryLabel": "Máy giặt",
+    "price": 4390000,
+    "priceLabel": "4.390.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_washer.jpg",
+    "specsHighlights": [
+      "8.2 kg",
+      "Lồng giặt pha lê",
+      "Tự làm sạch",
+      "Cửa trên"
+    ],
+    "attributes": {
+      "Khối lượng giặt": "8.2 kg",
+      "Kiểu máy": "Cửa trên lồng đứng",
+      "Tốc độ vắt": "700 vòng/phút",
+      "Bảo hành": "24 tháng"
+    },
+    "tier": "pho-thong"
+  },
+  {
+    "id": "wm-lg-ai-10kg",
+    "slug": "may-giat-say-lg-ai-dd-inverter-10kg-fv1410d4p",
+    "sku": "FV1410D4P",
+    "name": "Máy giặt sấy LG AI DD Inverter 10kg/6kg FV1410D4P",
+    "brand": "LG",
+    "shortDescription": "Động cơ truyền động trực tiếp AI DD bảo vệ sợi vải 18%, giặt sấy 2 trong 1 tiện lợi và công nghệ giặt hơi nước Steam diệt khuẩn 99.9%.",
+    "category": "may-giat",
+    "categoryLabel": "Máy giặt",
+    "price": 13990000,
+    "priceLabel": "13.990.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": true,
+    "image": "/images/cat_washer.jpg",
+    "specsHighlights": [
+      "Giặt 10kg / Sấy 6kg",
+      "AI DD thông minh",
+      "TurboWash 360",
+      "Steam diệt khuẩn"
+    ],
+    "attributes": {
+      "Khối lượng giặt": "10 kg giặt / 6 kg sấy",
+      "Động cơ": "Truyền động trực tiếp AI DD",
+      "Tiện ích": "Giặt nhanh TurboWash 39 phút, Kết nối wifi ThinQ",
+      "Bảo hành": "24 tháng toàn máy, 10 năm motor"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "ac-panasonic-15hp-xu12",
+    "slug": "dieu-hoa-panasonic-inverter-1-5-hp-cu-cs-xu12zkh-8",
+    "sku": "CS-XU12ZKH-8",
+    "name": "Điều hòa Panasonic Inverter 1.5 HP CS-XU12ZKH-8",
+    "brand": "PANASONIC",
+    "shortDescription": "Công nghệ lọc khí Nanoe™ X thế hệ 3 bảo vệ suốt 24h, cảm biến độ ẩm Humidity Sensor và kiểm soát nhiệt độ siêu chính xác.",
+    "category": "may-lanh",
+    "categoryLabel": "Điều hòa",
+    "price": 16290000,
+    "priceLabel": "16.290.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": true,
+    "image": "/images/cat_ac.jpg",
+    "specsHighlights": [
+      "1.5 HP (11.900 BTU)",
+      "Nanoe™ X Gen 3",
+      "Cảm biến ẩm iAuto-X",
+      "Inverter A-ECO"
+    ],
+    "attributes": {
+      "Công suất làm lạnh": "1.5 HP - 11.900 BTU",
+      "Công nghệ lọc khí": "Nanoe-G & Nanoe™ X thế hệ 3",
+      "Tiết kiệm điện": "Inverter + ECO tích hợp A.I",
+      "Bảo hành": "12 tháng toàn máy, 7 năm máy nén"
+    },
+    "tier": "cao-cap"
+  },
+  {
+    "id": "kitchen-philips-hd9650",
+    "slug": "noi-chien-khong-dau-philips-xxl-7-2l-hd9650",
+    "sku": "HD9650/91",
+    "name": "Nồi chiên không dầu Philips XXL 7.2L HD9650",
+    "brand": "Philips",
+    "shortDescription": "Công nghệ Twin TurboStar loại bỏ 90% dầu mỡ dư thừa, dung tích XXL chiên gà nguyên con dễ dàng và 5 chương trình nấu cài đặt sẵn.",
+    "category": "gia-dung",
+    "categoryLabel": "Thiết bị nhà bếp",
+    "price": 5890000,
+    "priceLabel": "5.890.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": true,
+    "image": "/images/cat_kitchen.jpg",
+    "specsHighlights": [
+      "Dung tích 7.2L",
+      "Twin TurboStar",
+      "Giảm 90% mỡ",
+      "Công suất 2225W"
+    ],
+    "attributes": {
+      "Dung tích": "7.2 Lít (giỏ chiên 1.4 kg)",
+      "Công suất": "2225 W",
+      "Chất liệu lòng nồi": "Chống dính QuickClean",
+      "Bảo hành": "24 tháng chính hãng"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "water-karofi-optimum",
+    "slug": "may-loc-nuoc-nong-lanh-karofi-optimus-duo-o-d138",
+    "sku": "O-D138",
+    "name": "Máy lọc nước nóng lạnh Karofi Optimus Duo O-D138",
+    "brand": "Karofi",
+    "shortDescription": "Hệ thống 8 lõi lọc Smax hiệu suất cao, màng RO chuẩn Mỹ và 2 vòi 3 chế độ Nóng - Lạnh - Nguội độc lập tiện lợi.",
+    "category": "may-loc-nuoc",
+    "categoryLabel": "Máy lọc nước",
+    "price": 7990000,
+    "priceLabel": "7.990.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_kitchen.jpg",
+    "specsHighlights": [
+      "8 lõi lọc Smax",
+      "Màng RO Purifim Mỹ",
+      "3 chế độ Nóng/Lạnh/Nguội",
+      "Thiết kế kính cường lực"
+    ],
+    "attributes": {
+      "Số lõi lọc": "8 lõi Smax",
+      "Dung tích bình": "Nóng 2L, Lạnh 2L, Thường 6L",
+      "Công nghệ làm lạnh": "Block siêu bền làm lạnh sâu",
+      "Bảo hành": "36 tháng chính hãng"
+    },
+    "tier": "tam-trung"
+  },
+  {
+    "id": "fan-mitsubishi-lv16",
+    "slug": "quat-cay-dung-mitsubishi-electric-lv16-ra",
+    "sku": "LV16-RA",
+    "name": "Quạt cây đứng Mitsubishi Electric LV16-RA",
+    "brand": "MITSUBISHI",
+    "shortDescription": "Động cơ bạc đạn kín cao cấp vận hành siêu êm ái, cánh quạt đường kính 40cm tạo gió tự nhiên Rhythm và điều khiển từ xa tiện lợi.",
+    "category": "quat",
+    "categoryLabel": "Quạt",
+    "price": 1890000,
+    "priceLabel": "1.890.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": false,
+    "image": "/images/cat_ac.jpg",
+    "specsHighlights": [
+      "Đường kính 40cm",
+      "Motor bạc đạn kín",
+      "Gió tự nhiên Rhythm",
+      "Hẹn giờ bật/tắt"
+    ],
+    "attributes": {
+      "Đường kính cánh": "40 cm",
+      "Công suất": "47 W",
+      "Chế độ gió": "3 cấp độ + gió thoảng tự nhiên",
+      "Bảo hành": "12 tháng"
+    },
+    "tier": "pho-thong"
+  },
+  {
+    "id": "tv-samsung-qled-q60c",
+    "slug": "smart-tivi-qled-4k-65-inch-samsung-qa65q60c",
+    "sku": "QA65Q60C",
+    "name": "Smart Tivi QLED 4K 65 inch Samsung QA65Q60C",
+    "brand": "SAMSUNG",
+    "shortDescription": "Công nghệ Quantum Dot tái tạo 100% dải sắc màu chuẩn DCI-P3, thiết kế AirSlim siêu mỏng thanh lịch và hệ điều hành Tizen OS mượt mà.",
+    "category": "tivi",
+    "categoryLabel": "Tivi",
+    "price": 16490000,
+    "priceLabel": "16.490.000 ₫",
+    "availability": "Sẵn hàng",
+    "stockLocation": "Sẵn hàng",
+    "isBestSeller": true,
+    "image": "/images/feat_samsung_tv.jpg",
+    "specsHighlights": [
+      "65 inch",
+      "Quantum Dot 100%",
+      "AirSlim mỏng",
+      "Dual LED"
+    ],
+    "attributes": {
+      "Kích thước": "65 inch",
+      "Độ phân giải": "4K (3840 x 2160)",
+      "Bộ xử lý": "Quantum Processor Lite 4K",
+      "Bảo hành": "24 tháng chính hãng"
+    },
+    "tier": "tam-trung"
+  }
+]

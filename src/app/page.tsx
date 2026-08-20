@@ -1,5 +1,7 @@
 import {
   HomeHeroSection,
+  HomeBrandsMarquee,
+  HomeRecentlyViewedSection,
   HomeCategoriesSection,
   HomeSegmentSection,
   HomeBestSellersSection,
@@ -18,6 +20,8 @@ export default async function HomePage() {
   return (
     <>
       <HomeHeroSection hero={hero} />
+      <HomeBrandsMarquee />
+      <HomeRecentlyViewedSection />
       <HomeCategoriesSection />
       <HomeSegmentSection />
       <HomeBestSellersSection catalogProducts={catalogProducts} />

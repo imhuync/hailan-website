@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowClockwise, ChatCircleDots, CheckCircle, HouseLine, PhoneCall, ShieldCheck, Truck } from "@phosphor-icons/react";
 import { products as seedProducts, type Product } from "@/lib/catalog";
 import { SITE_CONTACT } from "@/lib/contact-config";
 import type { SiteSettings } from "@/lib/content-types";
+import { saveRecentlyViewed } from "@/lib/recently-viewed";
 import { RetailProductCard } from "./retail-product-card";
 
 function availabilityColor(availability: Product["availability"]) {
@@ -23,6 +24,19 @@ export function ProductDetailView({ product, catalogProducts = seedProducts, con
   const relatedProducts = catalogProducts
     .filter((item) => item.id !== product.id && item.category === product.category)
     .slice(0, 4);
+
+  useEffect(() => {
+    if (product) {
+      saveRecentlyViewed({
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        image: product.image,
+        priceLabel: product.priceLabel,
+        categoryLabel: product.categoryLabel,
+      });
+    }
+  }, [product]);
 
   return (
     <div className="bg-[var(--page)] pb-28 pt-6 lg:pb-16 md:pt-10">
@@ -170,12 +184,15 @@ export function ProductDetailView({ product, catalogProducts = seedProducts, con
 
       {relatedProducts.length > 0 && (
         <section className="shell pt-14 md:pt-16" aria-labelledby="related-heading">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+          <div className="flex items-end justify-between gap-4">
+            <div className="min-w-0 flex-1">
               <h2 id="related-heading" className="text-2xl font-extrabold text-[var(--ink)]">Sản phẩm liên quan</h2>
               <p className="mt-2 text-[14px] text-[var(--ink-muted)]">Các model cùng nhóm để bạn tiếp tục so sánh.</p>
             </div>
-            <Link href={`/san-pham?cat=${product.category}`} className="text-[14px] font-bold text-[var(--brand)] hover:text-[var(--brand-hover)]">
+            <Link
+              href={`/san-pham?cat=${product.category}`}
+              className="shrink-0 whitespace-nowrap text-[14px] font-bold text-[var(--brand)] hover:text-[var(--brand-hover)]"
+            >
               Xem cùng danh mục
             </Link>
           </div>

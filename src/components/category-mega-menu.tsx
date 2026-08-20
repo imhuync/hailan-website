@@ -215,14 +215,14 @@ export function CategoryMegaMenu({ onClose }: CategoryMegaMenuProps) {
 
           {/* Right Content Panel */}
           <div id="category-mega-menu-panel" className="flex-1 bg-white p-6">
-            <div className="mb-6 flex items-center justify-between border-b border-[var(--line)] pb-3">
-              <h3 className="text-[14px] font-extrabold tracking-wider text-[var(--ink)]">
+            <div className="mb-6 flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3">
+              <h3 className="truncate text-[14px] font-extrabold tracking-wider text-[var(--ink)]">
                 {activeGroup.title}
               </h3>
               <Link
                 href="/san-pham"
                 onClick={onClose}
-                className="text-[12px] font-bold text-[var(--brand)] hover:underline"
+                className="shrink-0 whitespace-nowrap text-[12px] font-bold text-[var(--brand)] hover:underline"
               >
                 Xem tất cả &rarr;
               </Link>

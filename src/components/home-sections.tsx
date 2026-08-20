@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,10 +25,17 @@ import {
   Truck,
   WashingMachine,
   Wind,
+  X,
 } from "@phosphor-icons/react";
 import { categories, getPriceTiersForCategory, products, type Product } from "@/lib/catalog";
 import { SITE_CONTACT } from "@/lib/contact-config";
 import type { HeroSettings, SiteSettings } from "@/lib/content-types";
+import {
+  getRecentlyViewed,
+  removeRecentlyViewed,
+  clearRecentlyViewed,
+  type ViewedProductItem,
+} from "@/lib/recently-viewed";
 import { RetailProductCard } from "./retail-product-card";
 
 const categoryIcons = {
@@ -51,45 +58,213 @@ const categoryIcons = {
 
 export function HomeHeroSection({ hero }: { hero: HeroSettings }) {
   return (
-    <section className="border-b border-[var(--brand-deep)] bg-[var(--brand)] text-white">
-      <div className="shell grid overflow-hidden lg:min-h-[420px] lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="flex items-center py-8 sm:py-10 lg:py-12">
-          <div className="max-w-md">
-            <span className="inline-block border-l-2 border-[var(--promo)] pl-3 text-[12px] font-bold text-white/90">
+    <section className="relative overflow-hidden border-b border-[var(--brand-deep)] bg-[#4581E2] text-white">
+      {/* Background Image with atmospheric depth overlay */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/banner-bg.png"
+          alt="Banner background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#174e9e]/85 via-[#4581E2]/65 to-[#4581E2]/35 lg:from-[#174e9e]/80 lg:via-[#4581E2]/55 lg:to-transparent" />
+      </div>
+
+      <div className="shell relative z-10 grid items-center gap-6 overflow-hidden py-4 sm:py-6 lg:min-h-[430px] lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:py-8">
+        <div className="flex items-center py-4 sm:py-6 lg:py-8">
+          <div className="w-full max-w-xl">
+            <span className="inline-block border-l-2 border-[var(--promo)] pl-3 text-[12px] font-bold text-white drop-shadow-xs">
               {hero.badge}
             </span>
-            <h1 className="mt-3 text-[32px] font-extrabold leading-[1.12] sm:text-[40px] xl:text-[44px]">
-              {hero.title}
+            <h1 className="mt-3 text-[30px] font-extrabold leading-[1.2] tracking-tight sm:text-[38px] lg:text-[42px] xl:text-[44px] drop-shadow-xs">
+              {hero.title.split(". ").map((part, index, arr) => (
+                <span key={part} className="block last:inline">
+                  {part.replace(/chính hãng/gi, "chính\u00A0hãng")}{index < arr.length - 1 ? "." : ""}
+                </span>
+              ))}
             </h1>
-            <p className="mt-4 max-w-md text-[15px] leading-7 text-white/90">
+            <p className="mt-4 max-w-lg text-[15px] leading-7 text-white/95 drop-shadow-xs">
               {hero.description}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={hero.primaryCtaLink}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--promo)] px-5 text-[14px] font-extrabold text-[var(--promo-ink)] shadow-sm transition-colors hover:bg-[var(--promo-hover)]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--promo)] px-5 text-[14px] font-extrabold text-[var(--promo-ink)] shadow-md transition-colors hover:bg-[var(--promo-hover)]"
               >
                 {hero.primaryCtaText}
                 <ArrowRight size={18} weight="bold" />
               </Link>
               <Link
                 href={hero.secondaryCtaLink}
-                className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/75 px-5 text-[14px] font-bold text-white transition-colors hover:bg-white/20"
+                className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-white/80 bg-white/10 px-5 text-[14px] font-bold text-white shadow-xs backdrop-blur-xs transition-colors hover:bg-white/25"
               >
                 {hero.secondaryCtaText}
               </Link>
             </div>
           </div>
         </div>
-        <div className="relative min-h-[260px] border-t border-white/15 sm:min-h-[340px] lg:min-h-0 lg:border-l lg:border-t-0">
-          <Image
-            src={hero.bannerImage}
-            alt="Trụ sở & Đội xe tải Tổng kho Điện máy Hải Lan Nghệ An"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            className="object-cover object-center"
-          />
+        <div className="flex items-center justify-center p-4 sm:p-6 lg:p-8">
+          <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-2xl border-2 border-white/35 bg-black/10 shadow-2xl backdrop-blur-xs">
+            <Image
+              src={hero.bannerImage}
+              alt="Trụ sở & Đội xe tải Tổng kho Điện máy Hải Lan Nghệ An"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PARTNER_BRANDS = [
+  { name: "Samsung", logo: "/images/brands/samsung.svg", width: 100, height: 26 },
+  { name: "Daikin", logo: "/images/brands/daikin.svg", width: 95, height: 24 },
+  { name: "Hitachi", logo: "/images/brands/hitachi.svg", width: 85, height: 24 },
+  { name: "LG", logo: "/images/brands/lg.svg", width: 65, height: 26 },
+  { name: "Panasonic", logo: "/images/brands/panasonic.svg", width: 100, height: 22 },
+  { name: "AQUA", logo: "/images/brands/aqua.png", width: 85, height: 26 },
+  { name: "Casper", logo: "/images/brands/casper.png", width: 85, height: 24 },
+  { name: "Nagakawa", logo: "/images/brands/nagakawa.png", width: 95, height: 24 },
+  { name: "Toshiba", logo: "/images/brands/toshiba.svg", width: 90, height: 22 },
+  { name: "Sony", logo: "/images/brands/sony.svg", width: 85, height: 22 },
+  { name: "Hisense", logo: "/images/brands/hisense.svg", width: 90, height: 24 },
+];
+
+export function HomeBrandsMarquee() {
+  return (
+    <section className="relative overflow-hidden border-b border-[var(--line)] bg-white py-3.5 sm:py-4" aria-label="Thương hiệu đối tác">
+      <div className="relative flex w-full items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+        <div className="animate-marquee flex flex-nowrap items-center gap-5 sm:gap-8 py-1">
+          {/* Set 1 */}
+          {PARTNER_BRANDS.map((brand, idx) => (
+            <Link
+              key={`b1-${brand.name}-${idx}`}
+              href={`/san-pham?search=${encodeURIComponent(brand.name)}`}
+              className="group inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50/60 px-5 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:bg-white hover:shadow-xs active:scale-95"
+              aria-label={`Sản phẩm thương hiệu ${brand.name}`}
+            >
+              <Image
+                src={brand.logo}
+                alt={`Logo ${brand.name}`}
+                width={brand.width}
+                height={brand.height}
+                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                unoptimized={brand.logo.endsWith(".svg")}
+              />
+            </Link>
+          ))}
+
+          {/* Set 2 for seamless 1-row infinite loop */}
+          {PARTNER_BRANDS.map((brand, idx) => (
+            <Link
+              key={`b2-${brand.name}-${idx}`}
+              href={`/san-pham?search=${encodeURIComponent(brand.name)}`}
+              className="group inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50/60 px-5 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:bg-white hover:shadow-xs active:scale-95"
+              aria-label={`Sản phẩm thương hiệu ${brand.name}`}
+            >
+              <Image
+                src={brand.logo}
+                alt={`Logo ${brand.name}`}
+                width={brand.width}
+                height={brand.height}
+                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                unoptimized={brand.logo.endsWith(".svg")}
+              />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeRecentlyViewedSection() {
+  const [items, setItems] = useState<ViewedProductItem[]>([]);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    setItems(getRecentlyViewed());
+
+    const handleUpdate = () => {
+      setItems(getRecentlyViewed());
+    };
+
+    window.addEventListener("hailan:recently_viewed_updated", handleUpdate);
+    window.addEventListener("storage", handleUpdate);
+    return () => {
+      window.removeEventListener("hailan:recently_viewed_updated", handleUpdate);
+      window.removeEventListener("storage", handleUpdate);
+    };
+  }, []);
+
+  if (!mounted || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="border-b border-[var(--line)] bg-slate-50/75 py-4 sm:py-5" aria-label="Sản phẩm đã xem">
+      <div className="shell">
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <h2 className="flex items-center gap-2 text-[17px] font-extrabold text-[var(--ink)] sm:text-[19px] whitespace-nowrap">
+            <span>Sản phẩm đã xem</span>
+          </h2>
+          <button
+            type="button"
+            onClick={() => clearRecentlyViewed()}
+            className="shrink-0 whitespace-nowrap text-[12.5px] font-semibold text-slate-500 hover:text-[var(--brand)] hover:underline"
+          >
+            Xóa lịch sử
+          </button>
+        </div>
+
+        <div className="flex gap-3 overflow-x-auto pb-1.5 pt-0.5 no-scrollbar snap-x">
+          {items.map((item) => (
+            <div
+              key={item.slug}
+              className="group relative flex min-w-[240px] max-w-[280px] shrink-0 items-center gap-3 rounded-xl border border-slate-200/90 bg-white p-2.5 pr-8 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-xs snap-start"
+            >
+              <Link href={`/san-pham/${item.slug}`} className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="relative size-12 sm:size-14 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--brand)]">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-black text-red-600 sm:text-[13.5px] whitespace-nowrap">
+                    {item.priceLabel}
+                  </p>
+                </div>
+              </Link>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  removeRecentlyViewed(item.slug);
+                }}
+                className="absolute right-2 top-2 flex size-4.5 items-center justify-center rounded-full bg-slate-400 text-white transition-all hover:bg-slate-700 active:scale-90"
+                title="Xóa sản phẩm này"
+                aria-label={`Xóa ${item.name} khỏi danh sách đã xem`}
+              >
+                <X size={11} weight="bold" />
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -98,52 +273,55 @@ export function HomeHeroSection({ hero }: { hero: HeroSettings }) {
 
 export function HomeCategoriesSection() {
   return (
-    <section className="border-b border-[var(--line)] bg-white py-6 md:py-8" aria-labelledby="category-heading">
+    <section className="border-b border-[var(--line)] bg-white py-5 md:py-8" aria-labelledby="category-heading">
       <div className="shell">
-        <div className="mb-5 flex items-center justify-between">
-          <div>
-            <h2 id="category-heading" className="text-[20px] font-extrabold text-[var(--ink)] sm:text-[22px]">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <h2 id="category-heading" className="text-[18px] font-extrabold text-[var(--ink)] sm:text-[22px]">
               Mua theo danh mục
             </h2>
-            <p className="mt-0.5 text-[13px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 truncate text-[12.5px] text-[var(--ink-muted)] sm:text-[13px]">
               Khám phá các dòng thiết bị điện máy chính hãng tại Hải Lan
             </p>
           </div>
           <Link
             href="/danh-muc"
-            className="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)]"
+            className="shrink-0 inline-flex items-center gap-1 text-[13px] font-bold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)] whitespace-nowrap"
           >
-            Xem tất cả <ArrowRight size={16} weight="bold" />
+            <span>Xem tất cả</span>
+            <ArrowRight size={15} weight="bold" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 sm:gap-3">
+        {/* Horizontal Swipeable Container on Mobile, Grid on Tablet/Desktop */}
+        <div className="grid grid-rows-2 grid-flow-col auto-cols-[98px] gap-2.5 overflow-x-auto pb-3 pt-1 -mx-4 px-4 snap-x snap-mandatory scrollbar-none sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:overflow-visible sm:mx-0 sm:px-0 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 sm:gap-3">
           {categories.map((category) => {
             const Icon = categoryIcons[category.slug as keyof typeof categoryIcons] ?? SquaresFour;
             return (
               <Link
                 key={category.slug}
                 href={`/san-pham?cat=${category.slug}`}
-                className="group flex min-h-[132px] flex-col items-center justify-center rounded-[var(--radius)] border border-[var(--line)] bg-white p-3 text-center transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_4px_14px_rgba(23,105,194,0.12)]"
+                className="group flex min-h-[108px] sm:min-h-[132px] snap-start flex-col items-center justify-center rounded-[var(--radius)] border border-[var(--line)] bg-white p-2.5 sm:p-3 text-center transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_4px_14px_rgba(69,129,226,0.12)]"
               >
-                <div className="mb-2 flex size-12 items-center justify-center rounded-[var(--radius)] bg-[var(--surface-muted)] text-[var(--brand)] transition-all duration-200 group-hover:scale-105 group-hover:bg-[var(--brand-soft)]">
-                  <Icon size={24} weight="fill" />
+                <div className="mb-1.5 sm:mb-2 flex size-10 sm:size-12 items-center justify-center rounded-[var(--radius)] bg-[var(--surface-muted)] text-[var(--brand)] transition-all duration-200 group-hover:scale-105 group-hover:bg-[var(--brand-soft)]">
+                  <Icon size={22} weight="fill" className="sm:size-6" />
                 </div>
-                <strong className="line-clamp-2 text-[12.5px] font-bold leading-tight text-[var(--ink)] transition-colors group-hover:text-[var(--brand)] sm:text-[13px]">
+                <strong className="line-clamp-2 text-[11.5px] sm:text-[13px] font-bold leading-tight text-[var(--ink)] transition-colors group-hover:text-[var(--brand)]">
                   {category.shortName}
                 </strong>
               </Link>
             );
           })}
 
+          {/* "Tất cả danh mục" Final Tile */}
           <Link
             href="/danh-muc"
-            className="group flex min-h-[132px] flex-col items-center justify-center rounded-[var(--radius)] border border-[var(--brand)]/25 bg-[var(--brand-soft)]/50 p-3 text-center transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-[0_4px_14px_rgba(23,105,194,0.12)]"
+            className="group flex min-h-[108px] sm:min-h-[132px] snap-start flex-col items-center justify-center rounded-[var(--radius)] border-2 border-dashed border-[var(--brand)] bg-[var(--brand-soft)]/50 p-2.5 sm:p-3 text-center transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]"
           >
-            <div className="mb-2 flex size-12 items-center justify-center rounded-[var(--radius)] bg-[var(--brand)] text-white transition-all duration-200 group-hover:scale-105">
-              <SquaresFour size={24} weight="fill" />
+            <div className="mb-1.5 sm:mb-2 flex size-10 sm:size-12 items-center justify-center rounded-[var(--radius)] bg-[var(--brand)] text-white transition-all duration-200 group-hover:scale-105">
+              <SquaresFour size={22} weight="fill" className="sm:size-6" />
             </div>
-            <strong className="line-clamp-2 text-[12.5px] font-extrabold leading-tight text-[var(--brand)] sm:text-[13px]">
+            <strong className="line-clamp-2 text-[11.5px] sm:text-[13px] font-extrabold leading-tight text-[var(--brand)]">
               Tất cả danh mục
             </strong>
           </Link>
@@ -188,16 +366,19 @@ export function HomeSegmentSection() {
         </div>
 
         <div id="budget-price-options" className="mt-5" aria-live="polite">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-[14px] font-bold text-[var(--ink)]">Mức giá cho {activeCategoryName}</p>
-            {activeCategoryData && <span className="text-[12px] text-[var(--ink-muted)]">{activeCategoryData.count} sản phẩm</span>}
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <p className="truncate text-[14px] font-bold text-[var(--ink)]">Mức giá cho {activeCategoryName}</p>
+            {activeCategoryData && <span className="shrink-0 whitespace-nowrap text-[12px] text-[var(--ink-muted)]">{activeCategoryData.count} sản phẩm</span>}
           </div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {activePriceTiers.map((tier) => (
               <Link key={tier.id} href={`/san-pham?cat=${activeCategory}&tier=${tier.id}`} className="group rounded-[var(--radius)] border border-[var(--line)] bg-white p-4 transition-[border-color,box-shadow] hover:border-[var(--brand)] hover:shadow-[0_5px_12px_rgba(23,105,194,0.12)]">
-                <strong className="block text-[15px] text-[var(--ink)]">{tier.name}</strong>
-                <span className="mt-1 block text-[15px] font-extrabold text-[var(--price)]">{tier.range}</span>
-                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-[var(--brand)]">Xem {activeCategoryName.toLowerCase()} <CaretRight size={15} weight="bold" /></span>
+                <strong className="block truncate text-[15px] text-[var(--ink)]">{tier.name}</strong>
+                <span className="mt-1 block truncate text-[15px] font-extrabold text-[var(--price)]">{tier.range}</span>
+                <span className="mt-3 inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-bold text-[var(--brand)]">
+                  <span>Xem {activeCategoryName.toLowerCase()}</span>
+                  <CaretRight size={15} weight="bold" />
+                </span>
               </Link>
             ))}
           </div>
@@ -221,20 +402,21 @@ export function HomeBestSellersSection({ catalogProducts = products }: { catalog
   return (
     <section className="bg-white py-10 md:py-14" aria-labelledby="featured-heading">
       <div className="shell">
-        <div className="mb-6 flex items-end justify-between border-b border-[var(--line)] pb-4">
-          <div>
+        <div className="mb-6 flex items-end justify-between gap-4 border-b border-[var(--line)] pb-4">
+          <div className="min-w-0 flex-1">
             <h2 id="featured-heading" className="text-[22px] font-extrabold text-[var(--ink)] sm:text-[24px]">
               Sản phẩm nổi bật
             </h2>
             <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
-              Các model đang được nhiều khách hàng quan tâm.
+              Các model đang được khách hàng quan tâm.
             </p>
           </div>
           <Link
             href="/san-pham?sort=popular"
-            className="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)]"
+            className="shrink-0 inline-flex items-center gap-1 text-[13px] font-bold text-[var(--brand)] transition-colors hover:text-[var(--brand-hover)] whitespace-nowrap"
           >
-            Xem tất cả <ArrowRight size={16} weight="bold" />
+            <span>Xem tất cả</span>
+            <ArrowRight size={16} weight="bold" />
           </Link>
         </div>
 
@@ -314,7 +496,7 @@ export function HomeTestimonialsSection({ contact = SITE_CONTACT }: { contact?: 
         </div>
         <div className="flex flex-col justify-between rounded-[var(--radius)] border border-[var(--line)] bg-white p-6 sm:p-8">
           <div>
-              <span className="inline-block border-l-2 border-[var(--brand)] pl-3 text-[12px] font-extrabold text-[var(--brand)]">
+            <span className="inline-block border-l-2 border-[var(--brand)] pl-3 text-[12px] font-extrabold text-[var(--brand)]">
               Dịch vụ tận tâm
             </span>
             <h2 id="service-heading" className="mt-2 text-[22px] font-extrabold text-[var(--ink)] sm:text-[24px]">

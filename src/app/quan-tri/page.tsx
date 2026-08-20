@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   AppWindow,
+  ArrowRight,
   ArrowsClockwise,
   Cardholder,
   Certificate,
@@ -15,14 +16,18 @@ import {
   FloppyDisk,
   Gear,
   House,
+  HouseLine,
   MagnifyingGlass,
   Package,
   PencilSimple,
+  PhoneCall,
   Plus,
+  ShieldCheck,
   SignOut,
   Star,
   Trash,
   Trophy,
+  Truck,
   UploadSimple,
   WarningCircle,
   X,
@@ -1212,216 +1217,397 @@ function AdminPageInner() {
               </div>
             )}
 
-            {/* Product Edit Modal */}
+            {/* Product Edit Modal with Live Preview */}
             {editingProduct && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/55 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditingProduct(null); }}>
-                <div ref={productDialogRef} role="dialog" aria-modal="true" aria-labelledby="product-editor-title" className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[var(--radius)] bg-white p-6 shadow-[0_18px_45px_rgba(23,32,51,0.22)]">
-                  <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
-                    <h3 id="product-editor-title" className="text-xl font-black text-[var(--ink)]">
-                      {products.some((p) => p.id === editingProduct.id) ? "Chỉnh sửa sản phẩm" : "Thêm sản phẩm mới"}
-                    </h3>
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/60 p-3 sm:p-4 backdrop-blur-2xs" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditingProduct(null); }}>
+                <div ref={productDialogRef} role="dialog" aria-modal="true" aria-labelledby="product-editor-title" className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+                  {/* Modal Header */}
+                  <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <h3 id="product-editor-title" className="text-lg font-black text-[var(--ink)] sm:text-xl">
+                        {products.some((p) => p.id === editingProduct.id) ? "Chỉnh sửa sản phẩm" : "Thêm sản phẩm mới"}
+                      </h3>
+                      <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--brand)]">
+                        Xem trước trực tiếp (Live Preview)
+                      </span>
+                    </div>
                     <button
                       type="button"
                       onClick={() => setEditingProduct(null)}
-                      className="flex size-11 items-center justify-center rounded-[var(--radius-sm)] hover:bg-slate-100"
-                      aria-label="Đóng trình chỉnh sửa sản phẩm"
+                      className="flex size-9 items-center justify-center rounded-[var(--radius-sm)] text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                      aria-label="Đóng trình chỉnh sửa"
                     >
                       <X size={20} />
                     </button>
                   </div>
 
-                  <form onSubmit={handleSaveProduct} className="mt-5 space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="product-name" className="block text-[12.5px] font-bold text-[var(--ink)]">Tên sản phẩm *</label>
-                        <input
-                          id="product-name"
-                          type="text"
-                          required
-                          value={editingProduct.name}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor="product-sku" className="block text-[12.5px] font-bold text-[var(--ink)]">Mã SKU *</label>
-                        <input
-                          id="product-sku"
-                          type="text"
-                          required
-                          value={editingProduct.sku}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="product-category" className="block text-[12.5px] font-bold text-[var(--ink)]">Danh mục</label>
-                        <select
-                          id="product-category"
-                          value={editingProduct.category}
-                          onChange={(e) => {
-                            const found = categories.find((c) => c.slug === e.target.value);
-                            setEditingProduct({
-                              ...editingProduct,
-                              category: e.target.value,
-                              categoryLabel: found?.name || e.target.value,
-                            });
-                          }}
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        >
-                          {categories.map((c) => (
-                            <option key={c.slug} value={c.slug}>
-                              {c.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="product-availability" className="block text-[12.5px] font-bold text-[var(--ink)]">Tình trạng kho</label>
-                        <select
-                          id="product-availability"
-                          value={editingProduct.availability}
-                          onChange={(e) =>
-                            setEditingProduct({
-                              ...editingProduct,
-                              availability: e.target.value as Product["availability"],
-                            })
-                          }
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        >
-                          <option value="Sẵn hàng">Sẵn hàng</option>
-                          <option value="Đặt trước">Đặt trước</option>
-                          <option value="Liên hệ">Liên hệ</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="product-price" className="block text-[12.5px] font-bold text-[var(--ink)]">Giá hiển thị</label>
-                        <input
-                          id="product-price"
-                          type="text"
-                          value={editingProduct.priceLabel}
-                          onChange={(e) => setEditingProduct({ ...editingProduct, priceLabel: e.target.value })}
-                          placeholder="Ví dụ: 12.990.000đ hoặc Liên hệ báo giá"
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor="product-slug" className="block text-[12.5px] font-bold text-[var(--ink)]">Slug URL</label>
-                        <input
-                          id="product-slug"
-                          type="text"
-                          value={editingProduct.slug}
-                          onChange={(e) =>
-                            setEditingProduct({
-                              ...editingProduct,
-                              slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
-                            })
-                          }
-                          placeholder="tên-san-pham-khong-dau"
-                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="product-description" className="block text-[12.5px] font-bold text-[var(--ink)]">Mô tả ngắn</label>
-                      <textarea
-                        id="product-description"
-                        rows={2}
-                        value={editingProduct.shortDescription}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, shortDescription: e.target.value })}
-                        className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[14px]"
-                      />
-                    </div>
-
-                    {/* Image Upload for Product */}
-                    <div>
-                      <label className="block text-[12.5px] font-bold text-[var(--ink)]">Hình ảnh sản phẩm</label>
-                      <div className="mt-1.5 flex items-center gap-4">
-                        <div className="size-16 shrink-0 overflow-hidden rounded-lg border border-[var(--line)] bg-slate-50">
-                          <ProductVisual image={editingProduct.image} className="size-full object-cover" />
-                        </div>
-                        <label className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[var(--line)] px-4 text-[13px] font-bold text-[var(--ink)] shadow-2xs hover:border-[var(--brand)]">
-                          <UploadSimple size={16} />
-                          <span>Tải ảnh mới</span>
+                  {/* Modal Body: 2 Columns */}
+                  <div className="grid flex-1 overflow-y-auto lg:grid-cols-12">
+                    {/* Left Column: Form Fields */}
+                    <form onSubmit={handleSaveProduct} id="product-edit-form" className="space-y-4 p-6 lg:col-span-5 lg:border-r lg:border-[var(--line)]">
+                      <div className="grid gap-3.5 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="product-name" className="block text-[12.5px] font-bold text-[var(--ink)]">Tên sản phẩm *</label>
                           <input
-                            type="file"
-                            accept="image/*"
-                            onChange={async (e) => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                const url = await handleFileUpload(file);
-                                if (url) setEditingProduct({ ...editingProduct, image: url });
-                              }
-                            }}
-                            hidden
+                            id="product-name"
+                            type="text"
+                            required
+                            value={editingProduct.name}
+                            onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] focus:border-[var(--brand)] focus:outline-hidden"
                           />
-                        </label>
-                        {editingProduct.image && (
-                          <button
-                            type="button"
-                            onClick={() => setEditingProduct({ ...editingProduct, image: "" })}
-                            className="text-[12px] font-bold text-red-600 hover:underline"
+                        </div>
+
+                        <div>
+                          <label htmlFor="product-sku" className="block text-[12.5px] font-bold text-[var(--ink)]">Mã SKU *</label>
+                          <input
+                            id="product-sku"
+                            type="text"
+                            required
+                            value={editingProduct.sku}
+                            onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] focus:border-[var(--brand)] focus:outline-hidden"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid gap-3.5 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="product-category" className="block text-[12.5px] font-bold text-[var(--ink)]">Danh mục</label>
+                          <select
+                            id="product-category"
+                            value={editingProduct.category}
+                            onChange={(e) => {
+                              const found = categories.find((c) => c.slug === e.target.value);
+                              setEditingProduct({
+                                ...editingProduct,
+                                category: e.target.value,
+                                categoryLabel: found?.name || e.target.value,
+                              });
+                            }}
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px]"
                           >
-                            Xóa ảnh
-                          </button>
+                            {categories.map((c) => (
+                              <option key={c.slug} value={c.slug}>
+                                {c.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label htmlFor="product-availability" className="block text-[12.5px] font-bold text-[var(--ink)]">Tình trạng kho</label>
+                          <select
+                            id="product-availability"
+                            value={editingProduct.availability}
+                            onChange={(e) =>
+                              setEditingProduct({
+                                ...editingProduct,
+                                availability: e.target.value as Product["availability"],
+                              })
+                            }
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px]"
+                          >
+                            <option value="Sẵn hàng">Sẵn hàng</option>
+                            <option value="Đặt trước">Đặt trước</option>
+                            <option value="Liên hệ">Liên hệ</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid gap-3.5 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="product-price" className="block text-[12.5px] font-bold text-[var(--ink)]">Giá hiển thị</label>
+                          <input
+                            id="product-price"
+                            type="text"
+                            value={editingProduct.priceLabel}
+                            onChange={(e) => setEditingProduct({ ...editingProduct, priceLabel: e.target.value })}
+                            placeholder="Ví dụ: 12.990.000đ hoặc Liên hệ báo giá"
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] focus:border-[var(--brand)] focus:outline-hidden"
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="product-slug" className="block text-[12.5px] font-bold text-[var(--ink)]">Slug URL</label>
+                          <input
+                            id="product-slug"
+                            type="text"
+                            value={editingProduct.slug}
+                            onChange={(e) =>
+                              setEditingProduct({
+                                ...editingProduct,
+                                slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+                              })
+                            }
+                            placeholder="ten-san-pham-khong-dau"
+                            className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] focus:border-[var(--brand)] focus:outline-hidden"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="product-description" className="block text-[12.5px] font-bold text-[var(--ink)]">Mô tả ngắn</label>
+                        <textarea
+                          id="product-description"
+                          rows={2}
+                          value={editingProduct.shortDescription}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, shortDescription: e.target.value })}
+                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] focus:border-[var(--brand)] focus:outline-hidden"
+                        />
+                      </div>
+
+                      {/* Image Upload */}
+                      <div>
+                        <label className="block text-[12.5px] font-bold text-[var(--ink)]">Hình ảnh sản phẩm</label>
+                        <div className="mt-1.5 flex items-center gap-3">
+                          <div className="size-14 shrink-0 overflow-hidden rounded-lg border border-[var(--line)] bg-slate-50">
+                            <ProductVisual image={editingProduct.image} className="size-full object-cover" />
+                          </div>
+                          <label className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[var(--line)] px-4 text-[13px] font-bold text-[var(--ink)] shadow-2xs hover:border-[var(--brand)]">
+                            <UploadSimple size={16} />
+                            <span>Tải ảnh mới</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={async (e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  const url = await handleFileUpload(file);
+                                  if (url) setEditingProduct({ ...editingProduct, image: url });
+                                }
+                              }}
+                              hidden
+                            />
+                          </label>
+                          {editingProduct.image && (
+                            <button
+                              type="button"
+                              onClick={() => setEditingProduct({ ...editingProduct, image: "" })}
+                              className="text-[12px] font-bold text-red-600 hover:underline"
+                            >
+                              Xóa ảnh
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="product-attributes" className="block text-[12.5px] font-bold text-[var(--ink)]">
+                          Thông số kỹ thuật <span className="font-normal text-slate-500">(Mỗi dòng: Tên: Giá trị)</span>
+                        </label>
+                        <textarea
+                          id="product-attributes"
+                          rows={4}
+                          value={attributesText}
+                          onChange={(e) => setAttributesText(e.target.value)}
+                          placeholder={"Kích cỡ màn hình: 85 inch\nĐộ phân giải: 8K (7680 x 4320 px)\nCông nghệ: Quantum Matrix Pro"}
+                          className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13px] font-mono focus:border-[var(--brand)] focus:outline-hidden"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <input
+                          type="checkbox"
+                          id="bestSellerCheck"
+                          checked={editingProduct.isBestSeller}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, isBestSeller: e.target.checked })}
+                          className="size-4 rounded accent-[var(--brand)]"
+                        />
+                        <label htmlFor="bestSellerCheck" className="text-[13px] font-bold text-[var(--ink)]">
+                          Đánh dấu là sản phẩm bán chạy (Best Seller)
+                        </label>
+                      </div>
+                    </form>
+
+                    {/* Right Column: Live Product Detail Page Preview */}
+                    <div className="flex flex-col justify-between overflow-y-auto bg-slate-50 p-5 lg:col-span-7 sm:p-6">
+                      <div className="space-y-4">
+                        {/* Header bar */}
+                        <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+                          <span className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wide text-slate-600">
+                            <Eye size={16} className="text-[var(--brand)]" />
+                            <span>Giao diện Trang Chi Tiết Sản Phẩm (Live Preview)</span>
+                          </span>
+                          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10.5px] font-black text-emerald-800">
+                            Khớp thời gian thực 100%
+                          </span>
+                        </div>
+
+                        {/* Breadcrumbs Preview */}
+                        <div className="flex items-center gap-1.5 overflow-x-auto text-[11.5px] text-slate-500">
+                          <span>Trang chủ</span>
+                          <span>/</span>
+                          <span>Sản phẩm</span>
+                          <span>/</span>
+                          <span className="text-[var(--brand)] font-semibold">{editingProduct.categoryLabel || "Danh mục"}</span>
+                          <span>/</span>
+                          <span className="truncate font-bold text-slate-700">{editingProduct.name || "Tên sản phẩm"}</span>
+                        </div>
+
+                        {/* Main Product Showcase Box */}
+                        <div className="rounded-xl border border-[var(--line)] bg-white p-4 shadow-sm sm:p-5">
+                          <div className="grid gap-5 sm:grid-cols-12 sm:gap-6">
+                            {/* Left: Product Image */}
+                            <div className="sm:col-span-5">
+                              <div className="relative aspect-square overflow-hidden rounded-lg border border-[var(--line)] bg-slate-50">
+                                <ProductVisual
+                                  image={editingProduct.image}
+                                  alt={editingProduct.name || "Ảnh sản phẩm"}
+                                  className="size-full object-cover"
+                                />
+                                <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded bg-white/95 px-2 py-1 text-[11px] font-bold text-[var(--ink)] shadow-2xs">
+                                  <span
+                                    className={`size-2 rounded-full ${
+                                      editingProduct.availability === "Sẵn hàng"
+                                        ? "bg-[var(--success)]"
+                                        : "bg-[var(--warning)]"
+                                    }`}
+                                  />
+                                  {editingProduct.availability}
+                                </span>
+                                {editingProduct.isBestSeller && (
+                                  <span className="absolute right-2.5 top-2.5 rounded bg-[var(--promo)] px-2 py-1 text-[10.5px] font-extrabold text-[var(--promo-ink)] shadow-2xs">
+                                    ⭐ Bán chạy
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Right: Product Meta & CTAs */}
+                            <div className="flex flex-col justify-between sm:col-span-7">
+                              <div>
+                                <div className="flex items-center gap-2 text-[12px]">
+                                  <span className="font-bold text-[var(--brand)]">{editingProduct.brand || "Chính hãng"}</span>
+                                  <span className="text-slate-300">·</span>
+                                  <span className="font-medium text-slate-500">Mã máy: {editingProduct.sku || "SKU-XXXX"}</span>
+                                </div>
+
+                                <h3 className="mt-1.5 text-[17px] font-extrabold leading-snug text-[var(--ink)] sm:text-[19px]">
+                                  {editingProduct.name || "Tên sản phẩm chưa nhập..."}
+                                </h3>
+
+                                <p className="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-slate-600">
+                                  {editingProduct.shortDescription || "Mô tả ngắn về sản phẩm sẽ hiển thị tại đây..."}
+                                </p>
+
+                                {/* Specs Highlights */}
+                                {attributesText.trim() && (
+                                  <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5 text-[11.5px] font-medium text-slate-700">
+                                    {attributesText
+                                      .split("\n")
+                                      .filter((l) => l.includes(":"))
+                                      .slice(0, 3)
+                                      .map((line, idx) => (
+                                        <li key={idx} className="flex items-center gap-1.5">
+                                          <CheckCircle size={14} weight="fill" className="shrink-0 text-[var(--brand)]" />
+                                          <span className="truncate">{line.trim()}</span>
+                                        </li>
+                                      ))}
+                                  </ul>
+                                )}
+                              </div>
+
+                              {/* Price & Action Buttons */}
+                              <div className="mt-4 border-t border-[var(--line)] pt-3">
+                                <div className="text-[18px] font-black text-[var(--price)] sm:text-[21px]">
+                                  {editingProduct.priceLabel || "Liên hệ báo giá đặc biệt"}
+                                </div>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                  <div className="inline-flex min-h-9 flex-1 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--brand)] px-3 text-[12.5px] font-bold text-white shadow-2xs">
+                                    Yêu cầu báo giá
+                                  </div>
+                                  <div className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-[#0068ff] px-3 text-[12px] font-bold text-white">
+                                    <ChatCircleDots size={15} weight="fill" />
+                                    Zalo
+                                  </div>
+                                  <div className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[var(--line)] bg-white px-3 text-[12px] font-bold text-slate-800">
+                                    <PhoneCall size={14} weight="fill" className="text-[var(--price)]" />
+                                    Hotline
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 4 Trust Badges Mini */}
+                          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-600 sm:grid-cols-4">
+                            <div className="flex items-center gap-1.5">
+                              <ShieldCheck size={16} weight="fill" className="shrink-0 text-[var(--brand)]" />
+                              <span>Bảo hành chính hãng</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <HouseLine size={16} weight="fill" className="shrink-0 text-[var(--brand)]" />
+                              <span>Hỗ trợ lắp đặt</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <Truck size={16} weight="fill" className="shrink-0 text-[var(--brand)]" />
+                              <span>Giao hàng tận nơi</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <ArrowsClockwise size={16} weight="bold" className="shrink-0 text-[var(--brand)]" />
+                              <span>Đổi trả linh hoạt</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Detailed Specifications Table */}
+                        {attributesText.trim() ? (
+                          <div className="rounded-xl border border-[var(--line)] bg-white p-4 shadow-sm">
+                            <h4 className="text-[14px] font-extrabold text-[var(--ink)]">Thông số kỹ thuật đầy đủ</h4>
+                            <p className="mt-0.5 text-[11.5px] text-slate-500">Khách hàng sẽ nhìn thấy bảng này ở chân trang chi tiết.</p>
+                            <div className="mt-3 overflow-hidden rounded-lg border border-[var(--line)]">
+                              <table className="w-full text-left text-[12px]">
+                                <tbody className="divide-y divide-[var(--line)]">
+                                  {Object.entries(
+                                    Object.fromEntries(
+                                      attributesText
+                                        .split("\n")
+                                        .map((line) => line.split(":"))
+                                        .filter((parts) => parts.length >= 2)
+                                        .map(([k, ...v]) => [k.trim(), v.join(":").trim()])
+                                    )
+                                  ).map(([key, val], idx) => (
+                                    <tr key={key} className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"}>
+                                      <td className="w-1/3 py-2 px-3 font-semibold text-slate-600">{key}</td>
+                                      <td className="py-2 px-3 font-bold text-[var(--ink)]">{val}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-[12px] text-slate-400">
+                            Chưa nhập thông số kỹ thuật (Gõ vào ô bên trái để xem bảng thông số chi tiết)
+                          </div>
                         )}
                       </div>
-                    </div>
 
-                    <div>
-                      <label htmlFor="product-attributes" className="block text-[12.5px] font-bold text-[var(--ink)]">
-                        Thông số kỹ thuật <span className="font-normal text-slate-500">(Mỗi dòng: Tên: Giá trị)</span>
-                      </label>
-                      <textarea
-                        id="product-attributes"
-                        rows={4}
-                        value={attributesText}
-                        onChange={(e) => setAttributesText(e.target.value)}
-                        placeholder={"Dung tích: 350 lít\nCông nghệ: Inverter tiết kiệm điện\nBảo hành: 24 tháng"}
-                        className="mt-1 w-full rounded-[var(--radius-sm)] border border-[var(--line)] px-3 py-2 text-[13.5px] font-mono"
-                      />
+                      <div className="mt-4 rounded-lg bg-blue-50/80 p-3 text-[11.5px] text-blue-900">
+                        💡 <strong>Trang chi tiết trực tiếp:</strong> Tất cả các thay đổi về giá, tên, ảnh và thông số kỹ thuật bên trái đều lập tức cập nhật lên bản mẫu chi tiết này.
+                      </div>
                     </div>
+                  </div>
 
-                    <div className="flex items-center gap-2 pt-2">
-                      <input
-                        type="checkbox"
-                        id="bestSellerCheck"
-                        checked={editingProduct.isBestSeller}
-                        onChange={(e) => setEditingProduct({ ...editingProduct, isBestSeller: e.target.checked })}
-                        className="size-4 rounded accent-[var(--brand)]"
-                      />
-                      <label htmlFor="bestSellerCheck" className="text-[13.5px] font-bold text-[var(--ink)]">
-                        Đánh dấu là sản phẩm bán chạy (Best Seller)
-                      </label>
-                    </div>
-
-                    <div className="flex items-center justify-end gap-3 border-t border-[var(--line)] pt-4">
-                      <button
-                        type="button"
-                        onClick={() => setEditingProduct(null)}
-                        className="min-h-11 rounded-[var(--radius-sm)] border border-[var(--line)] px-4 py-2 text-[13.5px] font-bold text-slate-700"
-                      >
-                        Hủy
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={busy}
-                        className="rounded-[var(--radius-sm)] bg-[var(--brand)] px-5 py-2 text-[13.5px] font-bold text-white shadow-2xs hover:bg-[var(--brand-hover)]"
-                      >
-                        Lưu sản phẩm
-                      </button>
-                    </div>
-                  </form>
+                  {/* Modal Footer */}
+                  <div className="flex items-center justify-end gap-3 border-t border-[var(--line)] bg-slate-50 px-6 py-3.5">
+                    <button
+                      type="button"
+                      onClick={() => setEditingProduct(null)}
+                      className="min-h-11 rounded-[var(--radius-sm)] border border-[var(--line)] bg-white px-4 py-2 text-[13.5px] font-bold text-slate-700 hover:bg-slate-50"
+                    >
+                      Hủy
+                    </button>
+                    <button
+                      type="submit"
+                      form="product-edit-form"
+                      disabled={busy}
+                      className="min-h-11 rounded-[var(--radius-sm)] bg-[var(--brand)] px-6 py-2 text-[13.5px] font-bold text-white shadow-2xs hover:bg-[var(--brand-hover)] disabled:opacity-50"
+                    >
+                      {busy ? "Đang lưu..." : "Lưu sản phẩm"}
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
